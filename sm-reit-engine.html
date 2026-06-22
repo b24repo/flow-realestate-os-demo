@@ -1,0 +1,185 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>The Flow — SM REIT Distribution & Compliance Engine</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600&family=Fraunces:opsz,wght@9..144,500;9..144,600&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/@tabler/icons-webfont@3.1.0/dist/tabler-icons.min.css">
+<style>
+:root{
+  --bg:#f5f4ef;--surface:#ffffff;--surface-2:#edeae1;--text:#19231e;--muted:#6c6a60;
+  --border:#e3ded2;--accent:#15584a;--accent-bg:#e3efe9;--accent-text:#0f4338;
+  --gold:#9c7c3c;--gold-bg:#f2ead8;--gold-text:#6f5520;
+  --info:#1f5f6e;--info-bg:#e0eef0;--info-text:#0e4350;
+  --success-bg:#e7f0d8;--success-text:#3b6d11;--warn-bg:#f7ecd6;--warn-text:#854f0b;
+  --danger-bg:#f8e7e4;--danger-text:#a32d2d;--radius:10px;--radius-sm:8px;
+  --font-display:'Fraunces',Georgia,serif;
+}
+@media (prefers-color-scheme:dark){
+  :root{--bg:#0f120e;--surface:#171b14;--surface-2:#1f241b;--text:#ece9df;--muted:#9b9a8c;
+  --border:#2c3127;--accent:#5fbf9f;--accent-bg:#103a30;--accent-text:#bfe6d6;
+  --gold:#cba45f;--gold-bg:#3a2f17;--gold-text:#e8d3a0;
+  --info:#6fb9c9;--info-bg:#0d343d;--info-text:#b9e2ea;
+  --success-bg:#1f3a0c;--success-text:#c0dd97;--warn-bg:#3d2a08;--warn-text:#fac775;
+  --danger-bg:#3a1414;--danger-text:#f7c1c1;}
+}
+*{box-sizing:border-box}
+body{font-family:'Inter',system-ui,sans-serif;background:var(--bg);color:var(--text);margin:0;line-height:1.5;font-size:14px}
+.app{max-width:1080px;margin:0 auto;padding:28px 20px 60px}
+.osnav{display:flex;align-items:center;gap:6px;margin-bottom:22px;flex-wrap:wrap}
+.osnav .osbrand{font-family:var(--font-display);font-weight:600;margin-right:10px;display:flex;align-items:center;gap:6px;color:var(--accent)}
+.osnav a{font-size:13px;font-weight:500;text-decoration:none;color:var(--muted);padding:6px 13px;border-radius:99px;border:1px solid transparent}
+.osnav a:hover{color:var(--text)}
+.osnav a.active{color:var(--accent-text);background:var(--accent-bg);border-color:var(--accent)}
+.top{display:flex;align-items:center;justify-content:space-between;flex-wrap:wrap;gap:10px;margin-bottom:6px}
+.brand{display:flex;align-items:center;gap:10px;font-size:20px}
+.brand .dot{width:32px;height:32px;border-radius:8px;background:var(--accent);color:#fff;display:flex;align-items:center;justify-content:center}
+.brand .fl{font-family:var(--font-display);font-weight:600;font-size:23px;letter-spacing:-.01em}
+.brand .bsub{font-size:13px;font-weight:500;color:var(--muted);align-self:flex-end;padding-bottom:3px}
+.tag{font-size:13px;color:var(--muted);margin-bottom:10px;max-width:720px}
+.model{font-family:var(--font-display);font-size:13px;font-weight:500;letter-spacing:.08em;text-transform:uppercase;color:var(--gold-text);margin-bottom:22px}
+.pill{font-size:12px;font-weight:500;padding:5px 11px;border-radius:99px;background:var(--success-bg);color:var(--success-text)}
+.kpis{display:flex;flex-wrap:wrap;gap:10px;margin-bottom:18px}
+.kpi{flex:1 1 120px;background:var(--surface);border:1px solid var(--border);border-radius:var(--radius);padding:14px 16px}
+.kpi .v{font-size:19px;font-weight:600}.kpi .l{font-size:12px;color:var(--muted);margin-top:2px}
+.section-label{font-size:12px;font-weight:600;letter-spacing:.04em;text-transform:uppercase;color:var(--muted);margin:6px 0 10px}
+.tabs{display:flex;flex-wrap:wrap;gap:8px;margin-bottom:20px}
+.tab{cursor:pointer;border:1px solid var(--border);border-radius:var(--radius-sm);padding:10px 14px;background:var(--surface)}
+.tab.active{background:var(--info-bg);border-color:var(--info)}
+.tab .tn{font-weight:600;font-size:13px}.tab .ts{font-size:11px;color:var(--muted)}
+.cols{display:flex;flex-wrap:wrap;gap:14px}
+.card{flex:1 1 320px;background:var(--surface);border:1px solid var(--border);border-radius:var(--radius);padding:18px}
+.card h3{font-size:15px;font-weight:600;margin:0 0 12px;display:flex;align-items:center;gap:7px}
+.wf-row{display:grid;grid-template-columns:130px 1fr 72px;align-items:center;gap:10px;margin-bottom:8px}
+.wf-bar{height:15px;border-radius:3px}
+.wf-lbl{font-size:12px;color:var(--muted)}
+.wf-val{font-size:12px;text-align:right;font-weight:600}
+.wf-final{border-top:1px solid var(--border);padding-top:9px;margin-top:7px}
+.clock{display:flex;gap:8px;margin:12px 0}
+.clk{flex:1;background:var(--surface-2);border:1px solid var(--border);border-radius:var(--radius-sm);padding:9px;text-align:center}
+.clk .n{font-size:17px;font-weight:600}.clk .l{font-size:11px;color:var(--muted)}
+.btn{display:inline-flex;align-items:center;gap:7px;font-size:13px;font-weight:600;padding:11px 14px;border-radius:var(--radius-sm);border:1px solid var(--info);background:var(--info-bg);color:var(--info-text);cursor:pointer;width:100%;justify-content:center}
+.status{font-size:12px;margin-top:10px;padding:10px;border-radius:var(--radius-sm);background:var(--surface-2);border:1px solid var(--border)}
+.cal-item{display:flex;align-items:center;justify-content:space-between;gap:8px;padding:9px 0;border-bottom:1px solid var(--border);font-size:13px}
+.cal-item:last-child{border-bottom:none}
+.tagi{font-size:11px;font-weight:600;padding:2px 9px;border-radius:99px;white-space:nowrap}
+.reg{width:100%;border-collapse:collapse;margin-top:6px;font-size:13px}
+.reg th{text-align:left;font-weight:600;color:var(--muted);font-size:11px;padding:8px;border-bottom:1px solid var(--border)}
+.reg td{padding:9px 8px;border-bottom:1px solid var(--border)}
+.reg tr:last-child td{border-bottom:none}
+.muted{color:var(--muted);font-size:12px}
+.foot{margin-top:34px;font-size:12px;color:var(--muted);text-align:center}
+</style>
+</head>
+<body>
+<div class="app">
+  <nav class="osnav">
+    <span class="osbrand"><i class="ti ti-grid-dots"></i> RealEstateOS</span>
+    <a href="flow-deal-pipeline-os.html">Deal Pipeline</a>
+    <a href="sm-reit-engine.html" class="active">SM REIT Engine</a>
+  </nav>
+  <div class="top">
+    <div class="brand"><span class="dot"><i class="ti ti-receipt-2"></i></span> <span class="fl">The Flow</span> <span class="bsub">SM REIT Engine</span></div>
+    <span class="pill"><i class="ti ti-shield-check"></i> SEBI (REIT) Regs 2024 ready</span>
+  </div>
+  <div class="tag">Once a building is leased and earning, this engine turns rent into compliant, on-time investor payouts — across every SM REIT scheme, every quarter. The operating layer SEBI's 2024 framework now demands, on Shivalik RealEstateOS.</div>
+  <div class="model">Fund · Lease · Operate · Wealth</div>
+  <div class="kpis" id="reKpis"></div>
+  <div class="section-label">Schemes — select one</div>
+  <div class="tabs" id="reTabs"></div>
+  <div class="cols">
+    <div class="card">
+      <h3><i class="ti ti-stack-2"></i> Net distributable cash flow — this quarter</h3>
+      <div id="reWf"></div>
+      <div class="clock" id="reClock"></div>
+      <button class="btn" id="reRun"><i class="ti ti-player-play"></i> Run quarterly distribution</button>
+      <div class="status" id="reStatus"></div>
+    </div>
+    <div class="card">
+      <h3><i class="ti ti-calendar-event"></i> Compliance calendar</h3>
+      <div id="reCal"></div>
+    </div>
+  </div>
+  <div class="card" style="flex:1 1 100%;margin-top:14px">
+    <h3><i class="ti ti-users"></i> Unit-holder register <span class="muted" id="reCount"></span></h3>
+    <div style="overflow-x:auto"><table class="reg" id="reReg"></table></div>
+  </div>
+  <div class="foot">Powered by Shivalik RealEstateOS · prototype by Virendra Vaishnav · built for Shivalik · The Flow. Illustrative data; SM REIT rules per SEBI (REIT) Amendment Regulations, 2024 — ₹50 Cr min asset, 200+ unit-holders, 95–100% NDCF distributed quarterly.</div>
+</div>
+<script>
+const S=[
+ {id:"gift",n:"GIFT City Block A",loc:"Gandhinagar · Office BTS",asset:260,nav:105,units:24.76,holders:240,perUnit:2.26,
+  wf:[["Quarterly NOI",6.25,"in"],["Debt service",-0.45,"out"],["Reserves / capex",-0.15,"out"],["Manager fee",-0.05,"out"]],ndcf:5.60},
+ {id:"bopal",n:"Bopal IT Campus",loc:"Ahmedabad · Office BTS",asset:230,nav:102,units:22.55,holders:210,perUnit:2.08,
+  wf:[["Quarterly NOI",5.25,"in"],["Debt service",-0.40,"out"],["Reserves / capex",-0.10,"out"],["Manager fee",-0.05,"out"]],ndcf:4.70},
+ {id:"sg",n:"SG Highway Retail",loc:"Ahmedabad · Retail",asset:120,nav:98,units:12.24,holders:190,perUnit:1.88,
+  wf:[["Quarterly NOI",2.50,"in"],["Debt service",-0.12,"out"],["Reserves / capex",-0.05,"out"],["Manager fee",-0.03,"out"]],ndcf:2.30}
+];
+const HOLDERS=[["Rajesh Patel",60000,"ok"],["Vikram Joshi",52000,"ok"],["Anil Mehta",48000,"expiring"],["Meera Shah",35000,"ok"],["Priya Desai",28000,"ok"]];
+let sel="gift", run={gift:false,bopal:false,sg:false};
+const cr=n=>"₹"+n.toFixed(2)+" Cr", L=n=>"₹"+(n/100000).toFixed(2)+" L";
+function kpis(){
+ const aum=S.reduce((a,s)=>a+s.asset,0), dist=S.reduce((a,s)=>a+s.ndcf,0), h=S.reduce((a,s)=>a+s.holders,0);
+ const items=[["Live schemes",S.length],["Assets under mgmt","₹"+aum+" Cr"],["Unit-holders",h],["This quarter payout","₹"+dist.toFixed(1)+" Cr"],["Next SEBI deadline","6 days"]];
+ document.getElementById('reKpis').innerHTML=items.map(i=>`<div class="kpi"><div class="v">${i[1]}</div><div class="l">${i[0]}</div></div>`).join('');
+}
+function tabs(){
+ document.getElementById('reTabs').innerHTML=S.map(s=>`<div class="tab ${sel===s.id?'active':''}" data-id="${s.id}"><div class="tn">${s.n}</div><div class="ts">${s.loc} · ₹${s.asset} Cr</div></div>`).join('');
+}
+function waterfall(){
+ const s=S.find(x=>x.id===sel), max=s.wf[0][1];
+ let html=s.wf.map(([lbl,val,dir])=>{
+  const w=Math.max(4,Math.abs(val)/max*100);
+  const col=dir==='in'?'var(--info)':'var(--muted)';
+  return `<div class="wf-row"><div class="wf-lbl">${lbl}</div><div class="wf-bar" style="width:${w}%;background:${col}"></div><div class="wf-val">${val>0?'':'−'}₹${Math.abs(val).toFixed(2)}</div></div>`;
+ }).join('');
+ html+=`<div class="wf-row wf-final"><div class="wf-lbl" style="color:var(--text);font-weight:600">Net distributable</div><div class="wf-bar" style="width:${s.ndcf/max*100}%;background:var(--accent)"></div><div class="wf-val">${cr(s.ndcf)}</div></div>`;
+ html+=`<div class="muted" style="margin-top:9px">SEBI: distribute 95–100% of NDCF · per unit <b>₹${s.perUnit.toFixed(2)}</b> across ${s.units}M units${s.id==='gift'?' · GIFT-IFSC unit: IFSCA-regime, withholding nuances flagged':''}</div>`;
+ document.getElementById('reWf').innerHTML=html;
+}
+function clock(){
+ const done=run[sel];
+ const a=done?["Declared","done"]:["6","days to declare"], b=done?["7","days to pay"]:["—","then 7 to pay"];
+ document.getElementById('reClock').innerHTML=`<div class="clk"><div class="n" style="color:${done?'var(--success-text)':'var(--text)'}">${a[0]}</div><div class="l">${a[1]}</div></div><div class="clk"><div class="n">${b[0]}</div><div class="l">${b[1]}</div></div>`;
+}
+function status(){
+ const s=S.find(x=>x.id===sel);
+ document.getElementById('reStatus').innerHTML=run[sel]
+  ?`<i class="ti ti-check" style="color:var(--success-text)"></i> Declared ${cr(s.ndcf)} to ${s.holders} unit-holders · payment file generated · investor report + SEBI filing drafted.`
+  :`<i class="ti ti-clock"></i> Quarter Q1 FY26 closed. ${cr(s.ndcf)} ready to distribute. Run to declare within the SEBI window.`;
+}
+function cal(){
+ const done=run[sel];
+ const items=[
+  ["Q1 FY26 distribution",done?"Declared":"Due in 6 days",done?"success":"warn"],
+  ["Quarterly investor report",done?"Drafted":"Due in 11 days",done?"success":"warn"],
+  ["NAV valuation (annual)","Valuer assigned · 40 days","info"],
+  ["Half-yearly financials","Upcoming · 2 months","muted"],
+  ["Annual SEBI filing","Upcoming · 5 months","muted"]
+ ];
+ document.getElementById('reCal').innerHTML=items.map(([l,v,c])=>{
+  const bg=c==='muted'?'var(--surface-2)':`var(--${c}-bg)`;
+  const fg=c==='muted'?'var(--muted)':`var(--${c}-text)`;
+  return `<div class="cal-item"><span>${l}</span><span class="tagi" style="background:${bg};color:${fg}">${v}</span></div>`;
+ }).join('');
+}
+function reg(){
+ const s=S.find(x=>x.id===sel);
+ document.getElementById('reCount').textContent="· "+s.holders+" holders (top 5 shown)";
+ const rows=HOLDERS.map(([nm,u,kyc])=>{
+  const pay=run[sel]?L(u*s.perUnit):'<span class="muted">pending</span>';
+  const kt=kyc==='ok'?['success','KYC ok']:['danger','KYC expiring'];
+  const pct=(u/(s.units*1e6)*100).toFixed(3);
+  return `<tr><td>${nm}</td><td>${u.toLocaleString('en-IN')}</td><td>${pct}%</td><td>${pay}</td><td><span class="tagi" style="background:var(--${kt[0]}-bg);color:var(--${kt[0]}-text)">${kt[1]}</span></td></tr>`;
+ }).join('');
+ document.getElementById('reReg').innerHTML=`<thead><tr><th>Unit-holder</th><th>Units</th><th>Holding</th><th>This payout</th><th>Status</th></tr></thead><tbody>${rows}</tbody>`;
+}
+function render(){kpis();tabs();waterfall();clock();status();cal();reg();}
+document.getElementById('reTabs').addEventListener('click',e=>{const t=e.target.closest('.tab');if(!t)return;sel=t.dataset.id;render();});
+document.getElementById('reRun').addEventListener('click',()=>{run[sel]=true;render();});
+render();
+</script>
+</body>
+</html>
